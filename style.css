@@ -269,6 +269,7 @@ section { padding-top: 56px; }
 .badge-naacl   { background: #fff7ed; border-color: #fdba74; color: #b45309; }
 .badge-acmm    { background: #fdf2f8; border-color: #f0abfc; color: #a21caf; }
 .badge-coling  { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.badge-tcsvt   { background: #f0fdfa; border-color: #99f6e4; color: #115e59; }
 .badge-arxiv   { background: #f8f9fb; border-color: #dde1ea; color: #64748b; }
 .badge-report  { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
 .badge-highlight { background: rgba(251,191,36,0.1); border-color: rgba(251,191,36,0.4); color: #a16207; }

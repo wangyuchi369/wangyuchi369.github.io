@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Evidence-Dense Multimodal Context Construction</title>
+  <desc id="desc">Publication title card for Evidence-Dense Multimodal Context Construction for Vision-Language Models in Long-Document Understanding, IEEE TCSVT 2026.</desc>
+  <rect width="800" height="500" fill="#edf4f8"/>
+  <rect x="35" y="30" width="730" height="440" rx="14" fill="#fff" stroke="#dce4f0" stroke-width="2"/>
+  <rect x="35" y="30" width="8" height="440" rx="4" fill="#3d70b2"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="80" y="93" fill="#3d70b2" font-size="23" font-weight="700" letter-spacing="2">IEEE TCSVT · 2026</text>
+    <path d="M673 62h25l14 14v36h-39z M698 62v16h14 M682 88h20 M682 97h20" fill="none" stroke="#6c8daf" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M80 121h640" stroke="#dce4f0" stroke-width="2"/>
+    <g fill="#1b3a6b" font-size="46" font-weight="700">
+      <text x="80" y="193">Evidence-Dense</text>
+      <text x="80" y="251">Multimodal Context</text>
+      <text x="80" y="309">Construction</text>
+    </g>
+    <g fill="#596070" font-size="27">
+      <text x="80" y="370">for Vision-Language Models in</text>
+      <text x="80" y="408">Long-Document Understanding</text>
+    </g>
+  </g>
+</svg>
