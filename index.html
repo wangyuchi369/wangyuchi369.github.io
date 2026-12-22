@@ -66,7 +66,7 @@
 <nav id="navbar">
   <div class="nav-inner">
     <a class="nav-brand" href="#home">Yuchi Wang (王宇驰)</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
       <i class="fa fa-bars"></i>
     </button>
     <ul class="nav-links" id="navLinks">
@@ -83,7 +83,7 @@
 
 <!-- ===================== HERO ===================== -->
 <section id="home" class="hero-section">
-  <div class="hero-bg"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-content">
     <div class="hero-photo">
       <img src="assets/avatar.jpg" alt="Yuchi Wang" onerror="this.src='https://via.placeholder.com/260x260?text=Photo'">
@@ -147,8 +147,9 @@
     <div class="news-box">
       <ul>
         <!-- <li><span class="news-date">[2025.07]</span> One paper accepted by <a href="https://aaai.org/conference/aaai/aaai-25/" target="_blank">AAAI 2025</a>.</li> -->
+        <li><span class="news-date">[2026.12]</span> Two papers accepted by <a href="https://iclr.cc/Conferences/2027" target="_blank">ICLR 2027</a> – <em>RefCraft</em> and <em>BlenderWorld</em>.</li>
         <li><span class="news-date">[2026.10]</span> Happy to share <a href="https://blenderworld.github.io/" target="_blank">BlenderWorld</a>, an interesting benchmark for agentic 3D creation!</li>
-        <li><span class="news-date">[2026.08]</span> Two papers were accepted to <a href="https://2026.emnlp.org/" target="_blank">EMNLP 2026</a>.</li>
+        <li><span class="news-date">[2026.08]</span> Two papers were accepted to <a href="https://2026.emnlp.org/" target="_blank">EMNLP 2026</a> – <em>MMEmb-R1</em>.</li>
         <li><span class="news-date">[2026.08]</span> <a href="https://qwen.ai/blog?id=qwen3.8" target="_blank">Qwen3.8</a> has been released! You can also explore some interesting Blender/CAD capabilities via <a href="https://github.com/QwenLM/Qwen-MM-Plugins" target="_blank">Qwen-MM-Plugins</a>.</li>
         <li><span class="news-date">[2026.07]</span> One paper was accepted to <a href="https://www.mi-research.net/" target="_blank">MIR</a>.</li>
         <li><span class="news-date">[2026.06]</span> Excited to join <a href="https://huggingface.co/Qwen" target="_blank">Qwen</a> as a research intern.</li>
@@ -239,7 +240,7 @@
         <div class="pub-title">RefCraft: Benchmarking Visual-Reference-Conditioned Agentic Generation through Web Development</div>
         <div class="pub-authors"><strong>Yuchi Wang</strong>, Rongyao Fang, Weihao Yu, Xilin Wei, Tiancheng Gu, Dingkang Yang, Hang Zhang, Dayiheng Liu, Hongsheng Li, Shuai Bai</div>
         <div class="pub-venue">
-          <span class="venue-badge badge-arxiv">arXiv 2026</span>
+          <span class="venue-badge badge-iclr">ICLR 2027</span>
         </div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2610.26826" target="_blank"><i class="fa fa-file-pdf"></i> Paper</a>
@@ -256,7 +257,7 @@
         <div class="pub-title">BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References</div>
         <div class="pub-authors">Xinyu Fang, <strong>Yuchi Wang</strong>, Weihao Yu, Rongyao Fang, Zhaohai Li, Zhixun Li, Tiancheng Gu, Xilin Wei, Yuhang Zang, Hongsheng Li, Dahua Lin, Guofeng Zhang, Shuai Bai, Zhibo Yang, Dayiheng Liu</div>
         <div class="pub-venue">
-          <span class="venue-badge badge-arxiv">arXiv 2026</span>
+          <span class="venue-badge badge-iclr">ICLR 2027</span>
         </div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2610.23986" target="_blank"><i class="fa fa-file-pdf"></i> Paper</a>
@@ -548,7 +549,7 @@
 <footer>
   <p>
     &copy; 2026 Yuchi Wang &nbsp;·&nbsp;
-    Last updated: October 2026 &nbsp;·&nbsp;
+    Last updated: December 2026 &nbsp;·&nbsp;
     Template inspired by
     <a href="https://renshuhuai-andy.github.io/" target="_blank">Shuhuai Ren</a>
     &amp; <a href="https://ingrid789.github.io/IngridYu/" target="_blank">Runyi Yu</a>
@@ -562,81 +563,74 @@
     if (!bg) return;
     const frag = document.createDocumentFragment();
     const total = 220;
+    const brightCount = 18;
+    const colors = ['#b8dcff', '#ffe4af', '#ded2ff'];
     for (let i = 0; i < total; i++) {
-      const s    = document.createElement('span');
-      const r    = Math.random();
-      // size: mostly 1px, some 2px, a few 3px
-      const size = r > 0.96 ? 3 : r > 0.80 ? 2 : 1;
-      // brightest stars get highest opacity
-      const opMin = size === 3 ? 0.7 : size === 2 ? 0.5 : 0.25;
-      const op    = (opMin + Math.random() * (1 - opMin)).toFixed(2);
-      const dur   = (2.5 + Math.random() * 5).toFixed(1);
-      const delay = (Math.random() * 8).toFixed(1);
-      // occasional colored stars: pale-blue, warm-gold, soft-lavender
-      const colorRoll = Math.random();
-      const starColor = size === 3
-        ? (colorRoll > 0.66 ? '#b8d8ff' : colorRoll > 0.33 ? '#ffeac0' : '#d4c8ff')
-        : '#ffffff';
-      const glowColor = size === 3
-        ? (colorRoll > 0.66 ? 'rgba(140,200,255,0.55)' : colorRoll > 0.33 ? 'rgba(255,210,120,0.45)' : 'rgba(180,160,255,0.45)')
-        : 'rgba(200,220,255,0.3)';
-      const glow  = size === 3
-        ? `box-shadow:0 0 5px 1px ${glowColor};`
-        : size === 2 ? `box-shadow:0 0 2px ${glowColor};` : '';
-      s.style.cssText =
-        `position:absolute;` +
-        `left:${(Math.random()*100).toFixed(2)}%;` +
-        `top:${(Math.random()*100).toFixed(2)}%;` +
-        `width:${size}px;height:${size}px;border-radius:50%;` +
-        `background:${starColor};opacity:${op};` +
-        `${glow}` +
-        `animation:twinkle ${dur}s ${delay}s ease-in-out infinite alternate;` +
-        `pointer-events:none`;
-      frag.appendChild(s);
+      const star = document.createElement('span');
+      const bright = i < brightCount;
+      // Spread the brightest points across the sky, above the mountain ridge.
+      const x = bright ? (i + Math.random()) / brightCount : Math.random();
+      const duration = 2.2 + Math.random() * (bright ? 2 : 3.8);
+      star.style.left = (x * 100) + '%';
+      star.style.top = (16 + Math.random() * (x > 0.75 ? 44 : 57)) + '%';
+      star.style.animationDuration = duration + 's';
+      star.style.animationDelay = -Math.random() * duration + 's';
+      if (bright) {
+        star.className = 'bright';
+        star.style.color = colors[i % colors.length];
+      } else if (Math.random() < 0.3) {
+        star.className = 'medium';
+      }
+      frag.appendChild(star);
     }
     bg.appendChild(frag);
   })();
 
-  // ── Sticky navbar ──────────────────────────────────────
+  // Keep the active link aligned with the heading below the fixed navbar.
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
+  const navMenu = document.getElementById('navLinks');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = Array.from(navMenu.querySelectorAll('a'));
+  const sections = navLinks.map(link => document.querySelector(link.hash));
+  let currentSection = -1;
+
+  function updateNav() {
     navbar.classList.toggle('scrolled', window.scrollY > 60);
-  });
-
-  // Mobile menu toggle
-  document.getElementById('navToggle').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-
-  // Close mobile menu on link click
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.getElementById('navLinks').classList.remove('open');
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    let active = atEnd ? sections.length - 1 : 0;
+    if (!atEnd) {
+      const threshold = navbar.offsetHeight + 12;
+      sections.forEach((section, i) => {
+        if (section.getBoundingClientRect().top <= threshold) active = i;
+      });
+    }
+    if (active === currentSection) return;
+    currentSection = active;
+    navLinks.forEach((link, i) => {
+      link.classList.toggle('active', i === active);
+      if (i === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', updateNav);
+  window.addEventListener('load', updateNav);
+  updateNav();
+
+  function setMenuOpen(open) {
+    navMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+  }
+  navToggle.addEventListener('click', () => setMenuOpen(!navMenu.classList.contains('open')));
+  document.addEventListener('click', e => {
+    if (navMenu.classList.contains('open') && !navToggle.contains(e.target)) setMenuOpen(false);
   });
-
-  // Active nav link on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(a => a.classList.remove('active'));
-        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-        if (active) active.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  sections.forEach(s => observer.observe(s));
-
-  // Section heading animation on scroll
-  const headings = document.querySelectorAll('.section-heading');
-  const headingObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      entry.target.classList.toggle('section-focus', entry.isIntersecting);
-    });
-  }, { threshold: 0.5 });
-  headings.forEach(h => headingObserver.observe(h));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+      setMenuOpen(false);
+      navToggle.focus();
+    }
+  });
 
   // ── Lightbox ────────────────────────────────────────────
   const lbOverlay = document.getElementById('lbOverlay');
