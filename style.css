@@ -259,7 +259,7 @@ strong { color: var(--ink); }
 .badge-highlight { background: rgba(251,191,36,0.1); border-color: rgba(251,191,36,0.4); color: #a16207; }
 .badge-oral    { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.3); color: #b91c1c; }
 
-.pub-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pub-links { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; }
 .pub-links a {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 0.86rem; font-weight: 600;
@@ -440,9 +440,19 @@ footer a:hover { text-decoration: underline; }
 }
 
 @media (max-width: 420px) {
+  .pub-links { column-gap: 12px; }
+  .pub-links:has(> :nth-child(5)) {
+    display: grid; grid-template-columns: repeat(3, max-content);
+  }
   .hero-links { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 264px; margin: auto; }
   #publications .section-heading { gap: 7px; font-size: clamp(16px, 5.1vw, 21px); }
   .fulllist-link { font-size: 0.8rem; padding: 4px 6px; }
+}
+
+@media (max-width: 355px) {
+  .pub-links:has(> :last-child:nth-child(4)) {
+    display: grid; grid-template-columns: repeat(2, max-content); column-gap: 22px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
